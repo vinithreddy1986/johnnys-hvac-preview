@@ -1,0 +1,21 @@
+{
+  "company": "Johnny's HVAC",
+  "companyShort": "Johnny's HVAC",
+  "city": "San Diego",
+  "phone": "(619) 733-3203",
+  "email": "info@johnnyshvac.com",
+  "license": "#1018545",
+  "years": "9",
+  "rating": "5.0",
+  "reviewCount": "57 five-star",
+  "hoursLine": "Mon–Fri 8–5 · Sat 8–3",
+  "availBadge": "Fast, Responsive Service",
+  "availNum": "5.0★",
+  "availLbl": "57 Yelp Reviews",
+  "areas": ["Paradise Hills", "National City", "Chula Vista", "Bonita", "Spring Valley", "Lemon Grove", "La Mesa", "All of San Diego County"],
+  "reviews": [
+    { "text": "Would recommend this company to anyone! I contacted 3 other HVAC companies and Juan was the only one who was prompt in his responses and communication.", "name": "Michelle M., Yelp" },
+    { "text": "I've used Johnny's HVAC twice in the past year — my AC wouldn't turn on and needed a part replaced, and Juan had someone come out immediately with a quick diagnosis.", "name": "Jeanette L., Yelp" },
+    { "text": "Used Johnny's HVAC for a repair for my in-law's AC unit and couldn't be happier with the service and value.", "name": "Ryan I., Yelp" }
+  ]
+}

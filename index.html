@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Johnny's HVAC — HVAC Repair, Install & Maintenance in San Diego</title>
+<meta name="description" content="Johnny's HVAC provides fast, reliable heating and air conditioning service in San Diego and surrounding areas. Call (619) 733-3203.">
+
+<!-- ============================================================
+     HVAC DEMO TEMPLATE — customize the tokens below per client:
+       Johnny's HVAC   San Diego   (619) 733-3203   6197333203 (digits only, e.g. 6195551234)
+       info@johnnyshvac.com     #1018545   9   <span>Paradise Hills</span>
+      <span>National City</span>
+      <span>Chula Vista</span>
+      <span>Bonita</span>
+      <span>Spring Valley</span>
+      <span>Lemon Grove</span>
+      <span>La Mesa</span>
+      <span>All of San Diego County</span> (built from areas[] in JSON)
+       Would recommend this company to anyone! I contacted 3 other HVAC companies and Juan was the only one who was prompt in his responses and communication. / Michelle M., Yelp  (x3)
+     Swap the hero background + gallery images for the client's own truck/job photos.
+     Replace the color in :root --brand if the client has a logo color.
+     ============================================================ -->
+
+<style>
+:root{
+  --brand:#0b5cab;        /* primary blue — swap to client's brand color */
+  --brand-dark:#083f75;
+  --accent:#e8492b;       /* emergency red-orange */
+  --ink:#1a2230;
+  --muted:#5b6472;
+  --bg:#ffffff;
+  --soft:#f4f7fb;
+  --line:#e2e8f0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.6;background:var(--bg)}
+img{max-width:100%;display:block}
+a{color:inherit}
+.container{max-width:1120px;margin:0 auto;padding:0 20px}
+.btn{display:inline-block;padding:14px 26px;border-radius:8px;font-weight:700;text-decoration:none;text-align:center;transition:.15s;font-size:1.02rem}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+
+/* ---------- Top utility bar ---------- */
+.topbar{background:var(--brand-dark);color:#fff;font-size:.9rem}
+.topbar .container{display:flex;justify-content:space-between;align-items:center;padding:8px 20px;flex-wrap:wrap;gap:6px}
+.topbar a{text-decoration:none;font-weight:600}
+.topbar .lic{opacity:.85}
+
+/* ---------- Header / nav ---------- */
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 8px rgba(0,0,0,.04)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+.logo{font-weight:800;font-size:1.35rem;color:var(--brand);letter-spacing:-.5px}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{text-decoration:none;color:var(--ink);font-weight:600;font-size:.98rem}
+.nav-links a:hover{color:var(--brand)}
+.nav-call{background:var(--brand);color:#fff !important;padding:10px 18px;border-radius:8px}
+.menu-toggle{display:none;background:none;border:0;font-size:1.6rem;color:var(--ink)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;color:#fff;background:linear-gradient(rgba(8,25,50,.72),rgba(8,25,50,.72)),url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1600&q=80') center/cover;padding:88px 0 96px}
+.hero h1{font-size:2.9rem;line-height:1.12;font-weight:800;letter-spacing:-1px;max-width:760px}
+.hero p.sub{font-size:1.25rem;margin:18px 0 8px;max-width:620px;opacity:.95}
+.hero .badges{display:flex;gap:20px;flex-wrap:wrap;margin:22px 0 30px;font-weight:600}
+.hero .badges span{display:flex;align-items:center;gap:8px}
+.hero .cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.hero .phone-big{font-size:1.05rem;margin-top:16px;opacity:.9}
+.hero .phone-big a{font-weight:800;font-size:1.35rem;text-decoration:none;color:#fff}
+
+/* ---------- Trust strip ---------- */
+.trust{background:var(--soft);border-bottom:1px solid var(--line)}
+.trust .container{display:flex;justify-content:space-around;gap:20px;padding:22px 20px;flex-wrap:wrap;text-align:center}
+.trust .item{flex:1;min-width:140px}
+.trust .num{font-size:1.7rem;font-weight:800;color:var(--brand)}
+.trust .lbl{font-size:.9rem;color:var(--muted);font-weight:600}
+
+/* ---------- Sections ---------- */
+section{padding:64px 0}
+.section-head{text-align:center;max-width:640px;margin:0 auto 44px}
+.section-head h2{font-size:2.1rem;font-weight:800;letter-spacing:-.5px}
+.section-head p{color:var(--muted);margin-top:10px;font-size:1.08rem}
+.eyebrow{color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:1.5px;font-size:.82rem}
+
+/* ---------- Services ---------- */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{border:1px solid var(--line);border-radius:12px;padding:28px;transition:.18s;background:#fff}
+.card:hover{box-shadow:0 12px 30px rgba(11,92,171,.10);transform:translateY(-3px)}
+.card .ico{width:52px;height:52px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:16px}
+.card h3{font-size:1.22rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.98rem}
+
+/* ---------- Why us ---------- */
+.why{background:var(--soft)}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.why ul{list-style:none;margin-top:20px}
+.why li{display:flex;gap:14px;margin-bottom:18px;font-size:1.05rem}
+.why li .check{flex:none;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:800}
+.why-img{border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.15)}
+
+/* ---------- Reviews ---------- */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.review{border:1px solid var(--line);border-radius:12px;padding:26px;background:#fff}
+.stars{color:#f5a623;font-size:1.1rem;margin-bottom:10px}
+.review p{font-style:italic;color:var(--ink);margin-bottom:14px}
+.review .name{font-weight:700;color:var(--muted);font-size:.95rem}
+
+/* ---------- Service area ---------- */
+.area{background:var(--brand);color:#fff;text-align:center}
+.area h2{font-size:2rem;margin-bottom:14px}
+.area .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:760px;margin:24px auto 0}
+.area .chips span{background:rgba(255,255,255,.14);padding:8px 16px;border-radius:20px;font-weight:600;font-size:.95rem}
+
+/* ---------- CTA banner ---------- */
+.cta-banner{background:var(--ink);color:#fff;text-align:center}
+.cta-banner h2{font-size:2rem;margin-bottom:10px}
+.cta-banner p{opacity:.85;margin-bottom:24px;font-size:1.1rem}
+.cta-banner .phone{font-size:2.2rem;font-weight:800;color:#fff;text-decoration:none;display:inline-block;margin-top:6px}
+
+/* ---------- Footer ---------- */
+footer{background:#0a1420;color:#9fb0c3;padding:44px 0 30px;font-size:.95rem}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:34px;margin-bottom:28px}
+footer h4{color:#fff;margin-bottom:12px;font-size:1.05rem}
+footer a{color:#9fb0c3;text-decoration:none;display:block;margin-bottom:7px}
+footer a:hover{color:#fff}
+.foot-bottom{border-top:1px solid #1c2b3d;padding-top:18px;text-align:center;font-size:.85rem;opacity:.7}
+
+/* ---------- Sticky mobile call button ---------- */
+.mobile-call{display:none;position:fixed;bottom:0;left:0;right:0;z-index:100;background:var(--accent);color:#fff;text-align:center;padding:15px;font-weight:800;font-size:1.15rem;text-decoration:none;box-shadow:0 -3px 12px rgba(0,0,0,.2)}
+
+/* ---------- Responsive ---------- */
+@media(max-width:860px){
+  .services,.reviews{grid-template-columns:1fr}
+  .why-grid,.foot-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .menu-toggle{display:block}
+  .hero h1{font-size:2.1rem}
+  .hero{padding:60px 0 70px}
+  .mobile-call{display:block}
+  body{padding-bottom:56px}
+  .why-img{order:-1}
+}
+</style>
+</head>
+<body>
+
+<!-- Utility bar -->
+<div class="topbar">
+  <div class="container">
+    <span>🕐 Mon–Fri 8–5 · Sat 8–3 &nbsp;•&nbsp; Serving San Diego & San Diego County</span>
+    <span class="lic">Licensed & Insured — CA Lic. #1018545</span>
+  </div>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="nav container">
+    <div class="logo">Johnny's HVAC<span>.</span></div>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#why">Why Us</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#area">Service Area</a>
+      <a href="tel:6197333203" class="nav-call">📞 (619) 733-3203</a>
+    </nav>
+    <button class="menu-toggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <span class="eyebrow" style="color:#ffd2c7">Fast • Reliable • Local</span>
+    <h1>San Diego's Trusted Heating & Air Conditioning Experts</h1>
+    <p class="sub">Same-day AC repair, new system installs, and honest maintenance — done right the first time by licensed local techs.</p>
+    <div class="badges">
+      <span>✔ Fast, Responsive Service</span>
+      <span>✔ Upfront Flat-Rate Pricing</span>
+      <span>✔ 100% Satisfaction Guarantee</span>
+    </div>
+    <div class="cta-row">
+      <a href="tel:6197333203" class="btn btn-primary">Call Now — Same-Day Service</a>
+      <a href="#contact" class="btn btn-ghost">Request a Free Quote</a>
+    </div>
+    <p class="phone-big">Or call us directly: <a href="tel:6197333203">(619) 733-3203</a></p>
+  </div>
+</section>
+
+<!-- Trust strip -->
+<div class="trust">
+  <div class="container">
+    <div class="item"><div class="num">9+</div><div class="lbl">Years in San Diego</div></div>
+    <div class="item"><div class="num">5.0★</div><div class="lbl">Average Rating</div></div>
+    <div class="item"><div class="num">5.0★</div><div class="lbl">57 Yelp Reviews</div></div>
+    <div class="item"><div class="num">100%</div><div class="lbl">Satisfaction Guarantee</div></div>
+  </div>
+</div>
+
+<!-- Services -->
+<section id="services">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">What We Do</span>
+      <h2>Complete Heating & Cooling Services</h2>
+      <p>From a quick repair to a full system replacement, we keep San Diego homes comfortable year-round.</p>
+    </div>
+    <div class="services">
+      <div class="card"><div class="ico">❄️</div><h3>AC Repair</h3><p>Blowing warm air or not turning on? We diagnose and fix most AC problems same-day, with upfront pricing before we start.</p></div>
+      <div class="card"><div class="ico">🔧</div><h3>AC Installation</h3><p>Free in-home estimates on high-efficiency systems sized right for your home. Financing options available.</p></div>
+      <div class="card"><div class="ico">🔥</div><h3>Heating & Furnace</h3><p>Furnace and heat pump repair, tune-ups, and installs to keep you warm through every cold snap.</p></div>
+      <div class="card"><div class="ico">🛠️</div><h3>Maintenance Plans</h3><p>Affordable seasonal tune-ups that catch small problems early, extend equipment life, and keep your warranty valid.</p></div>
+      <div class="card"><div class="ico">💨</div><h3>Indoor Air Quality</h3><p>Air purifiers, filtration, and duct cleaning to reduce dust, allergens, and odors in your home.</p></div>
+      <div class="card"><div class="ico">🏢</div><h3>Commercial HVAC</h3><p>Reliable service and maintenance contracts for offices, retail, and light commercial properties.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Why us -->
+<section class="why" id="why">
+  <div class="container why-grid">
+    <div>
+      <span class="eyebrow">Why San Diego Chooses Us</span>
+      <h2 style="font-size:2.1rem;margin-top:8px">Honest Work, Fair Prices, No Surprises</h2>
+      <ul>
+        <li><span class="check">✓</span><div><strong>Upfront flat-rate pricing.</strong> You approve the price before we start — never a surprise on the invoice.</div></li>
+        <li><span class="check">✓</span><div><strong>Licensed & insured local techs.</strong> Background-checked pros who treat your home with respect.</div></li>
+        <li><span class="check">✓</span><div><strong>Same-day & 24/7 emergency service.</strong> When your AC quits in a heat wave, we show up fast.</div></li>
+        <li><span class="check">✓</span><div><strong>Satisfaction guaranteed.</strong> We're not done until the job is right and you're comfortable.</div></li>
+      </ul>
+    </div>
+    <div class="why-img">
+      <img src="https://images.unsplash.com/photo-1631545806609-24b0e1c6c8c3?auto=format&fit=crop&w=900&q=80" alt="HVAC technician servicing an air conditioning unit">
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section id="reviews">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Real Customers</span>
+      <h2>What Your Neighbors Are Saying</h2>
+      <p>Rated 5.0★ across 57 five-star reviews from homeowners across San Diego.</p>
+    </div>
+    <div class="reviews">
+      <div class="review"><div class="stars">★★★★★</div><p>"Would recommend this company to anyone! I contacted 3 other HVAC companies and Juan was the only one who was prompt in his responses and communication."</p><div class="name">— Michelle M., Yelp</div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>"I've used Johnny's HVAC twice in the past year — my AC wouldn't turn on and needed a part replaced, and Juan had someone come out immediately with a quick diagnosis."</p><div class="name">— Jeanette L., Yelp</div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>"Used Johnny's HVAC for a repair for my in-law's AC unit and couldn't be happier with the service and value."</p><div class="name">— Ryan I., Yelp</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Service area -->
+<section class="area" id="area">
+  <div class="container">
+    <h2>Proudly Serving San Diego & All of San Diego County</h2>
+    <p style="opacity:.9;max-width:600px;margin:0 auto">Fast response times across the region. If you're nearby, we've got you covered.</p>
+    <div class="chips">
+      <span>Paradise Hills</span>
+      <span>National City</span>
+      <span>Chula Vista</span>
+      <span>Bonita</span>
+      <span>Spring Valley</span>
+      <span>Lemon Grove</span>
+      <span>La Mesa</span>
+      <span>All of San Diego County</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA banner -->
+<section class="cta-banner" id="contact">
+  <div class="container">
+    <h2>Need Service Today? We're Ready.</h2>
+    <p>Call now for same-day service, or request a free quote and we'll get right back to you.</p>
+    <a href="tel:6197333203" class="phone">📞 (619) 733-3203</a>
+    <div style="margin-top:20px">
+      <a href="tel:6197333203" class="btn btn-primary">Call for Same-Day Service</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h4>Johnny's HVAC</h4>
+        <p style="max-width:340px">Locally owned and operated heating and air conditioning company serving San Diego and the greater San Diego area with honest, reliable service.</p>
+        <p style="margin-top:12px">CA Contractor Lic. #1018545</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <a href="#services">AC Repair</a>
+        <a href="#services">AC Installation</a>
+        <a href="#services">Heating & Furnace</a>
+        <a href="#services">Maintenance Plans</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="tel:6197333203">📞 (619) 733-3203</a>
+        <a href="mailto:info@johnnyshvac.com">✉ info@johnnyshvac.com</a>
+        <a href="#area">Service Area</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      Website preview mockup prepared for Johnny's HVAC — not an official site. &nbsp;•&nbsp;
+      © 2026 Johnny's HVAC. All rights reserved. &nbsp;•&nbsp; San Diego, CA
+    </div>
+  </div>
+</footer>
+
+<!-- Sticky mobile call button -->
+<a href="tel:6197333203" class="mobile-call">📞 Tap to Call — (619) 733-3203</a>
+
+<script>
+// Mobile menu: simple scroll-to since nav collapses; tapping ☰ jumps to services
+document.querySelector('.menu-toggle').addEventListener('click',function(){
+  document.querySelector('#services').scrollIntoView({behavior:'smooth'});
+});
+</script>
+</body>
+</html>
